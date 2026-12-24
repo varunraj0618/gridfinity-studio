@@ -10,11 +10,11 @@ A dependency-free static browser application. All drawer planning, camera-image 
 
 ## Quick start
 
-1. The 12 x 17 x 3.5 inch example loads with seven bins and 70 cells at 42 mm pitch. Object sizes are illustrative, not measured. The default 5U grooming trays are 209.5 mm long; measure your actual comb/brush before printing.
-2. Select a bin, drag it or its lower-right resize handle, or edit U/mm dimensions in the inspector. Footprint edits snap to 42 mm units with a 0.5 mm total fit gap. Height is in millimeters or 7 mm U. Collision and bounds checks reject invalid placements. Drawer height and bed warnings block export.
+1. Step 01 Drawer setup: the 12 x 17 x 3.5 inch example loads with seven bins and 70 cells at 42 mm pitch. Enter width, depth and height, or open the camera scanner. Object sizes are illustrative, not measured. The default 5U grooming trays are 209.5 mm long; measure your actual comb/brush before printing. Continue to the layout editor, or generate a starting layout from the optional description.
+2. Step 02 Edit layout: select a bin, drag it or its lower-right resize handle, or edit U/mm dimensions in the inspector. Footprint edits snap to 42 mm units with a 0.5 mm total fit gap. Height is in millimeters or 7 mm U. Collision and bounds checks reject invalid placements. Drawer height and bed warnings block export. Use Change drawer size to return to Step 01.
 3. Use Generate layout for the local deterministic parser and packer; Alternative changes the packing order. Apply only after reviewing the proposed sizes and unplaced items. Optional BYOK accepts an HTTPS OpenAI-compatible chat-completions endpoint and validates returned items locally. The API key is not persisted.
-4. Open camera scanner. The demo is a synthetic perspective scene of five objects on A4, not a real camera photograph. Upload a real image or use the phone camera input. Verify four sheet corners, calibrate and detect. For exact mode select one object, set clearance, pocket depth and smoothing, then add. Free space is required; remove bins or use a larger drawer if needed.
-5. Next: Arrange on P2S Plates. Select plates and parts, drag or nudge, rotate, inspect 3D schematic, and export. Default packing uses a 5 mm bed margin and 3 mm spacing. Parts that cannot fit are flagged.
+4. Open camera scanner from Step 01 or Step 02. The demo is a synthetic perspective scene of five objects on A4, not a real camera photograph. Upload a real image or use the phone camera input. Verify four sheet corners, calibrate and detect. For exact mode select one object, set clearance, pocket depth and smoothing, then add. Free space is required; remove bins or use a larger drawer if needed.
+5. Step 03 Build plates and export: arrange parts on P2S plates, drag or nudge, rotate, inspect the 3D schematic, and export. Default packing uses a 5 mm bed margin and 3 mm spacing. Parts that cannot fit are flagged.
 6. Open each exported 3MF in Bambu Studio as geometry, select the real printer/nozzle/material/process profile and slice. The ZIP includes binary STLs, 3MFs, settings JSON, validation JSON and the drawer project. It does not include Bambu proprietary project settings, sliced G-code or printer-ready instructions.
 
 ## Engineering decisions and limitations
@@ -32,7 +32,7 @@ A dependency-free static browser application. All drawer planning, camera-image 
 
 `python test_xss.py` imports a project containing HTML/script payloads and checks that names, labels and colors render as inert text.
 
-`python test_browser.py` requires Python Playwright and Chromium or Chrome. By default it tests the single-file app via `page.set_content`. Set `GRIDFINITY_URL` to a live server URL to exercise the hosted files, including `favicon.svg`. It checks desktop/mobile layout, unit toggle, 3D views, pointer drag, direct editing, collision rejection, scanner calibration, exact-cutout addition, prompt application and actual downloaded ZIP/STL/3MF files. It writes `demo-export.zip` and screenshots.
+`python test_browser.py` requires Python Playwright and Chromium or Chrome. By default it tests the single-file app via `page.set_content`. Set `GRIDFINITY_URL` to a live server URL to exercise the hosted files, including `favicon.svg`. It checks the desktop/mobile 3-step workflow, unit toggle, 3D views, pointer drag, direct editing, collision rejection, scanner calibration, exact-cutout addition, prompt application and actual downloaded ZIP/STL/3MF files. It writes `demo-export.zip` and screenshots.
 
 `python verify_exports.py` requires numpy and trimesh. It independently parses the demo binary STLs and each 3MF XML, checks closed and consistently oriented single-shell meshes, millimeter extents, transformed plate margins and spacing. Run after the first two tests. The included JSON reports are from the tested build.
 
